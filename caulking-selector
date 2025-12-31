@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caulking & Sealant Selector | The Caulking Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'tcs-blue': '#1e3a8a',
+                        'tcs-light-blue': '#3b82f6',
+                        'tcs-orange': '#f97316',
+                        'tcs-dark': '#0f172a',
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .tcs-gradient {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+        }
+        
+        .tcs-gradient-orange {
+            background: linear-gradient(135deg, #f97316 0%, #fb923c 100%);
+        }
+        
+        .tcs-gradient-green {
+            background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+        }
+        
+        .tcs-gradient-red {
+            background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .option-selected {
+            border-color: #3b82f6 !important;
+            background-color: rgba(59, 130, 246, 0.05) !important;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(59, 130, 246, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
+            }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .slide-in {
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .progress-bar {
+            height: 6px;
+            border-radius: 3px;
+            overflow: hidden;
+            background-color: #e5e7eb;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3b82f6 0%, #1e3a8a 100%);
+            transition: width 0.5s ease-out;
+        }
+        
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            
+            body {
+                background: white !important;
+                color: black !important;
+            }
+            
+            .print-only {
+                display: block !important;
+            }
+        }
+        
+        .print-only {
+            display: none;
+        }
+        
+        .scrollbar-custom {
+            scrollbar-width: thin;
+            scrollbar-color: #cbd5e1 transparent;
+        }
+        
+        .scrollbar-custom::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .scrollbar-custom::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+        .scrollbar-custom::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 20px;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gradient-to-br from-blue-50 via-white to-indigo-50 min-h-screen">
+    
+    <!-- TCS Header -->
+    <div class="tcs-gradient text-white shadow-2xl">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center gap-4 mb-4 md:mb-0">
+                    <div class="bg-white p-3 rounded-xl shadow-lg">
+                        <i class="fas fa-tools text-tcs-blue text-3xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-3xl md:text-4xl font-bold flex items-center gap-2">
+                            <img src="https://thecaulkingstore.com/wp-content/uploads/2022/08/thecaulkingstore-logo.svg" 
+                                 alt="The Caulking Store" 
+                                 class="h-10 md:h-12"
+                                 onerror="this.style.display='none'">
+                            <span>Caulking & Sealant Selector</span>
+                        </h1>
+                        <p class="text-blue-100 text-sm md:text-base mt-1">Find Your Perfect Sealant Solution</p>
+                    </div>
+                </div>
+                
+                <div class="text-center md:text-right bg-white/10 backdrop-blur-sm rounded-xl p-4">
+                    <div class="flex flex-col sm:flex-row items-center gap-4">
+                        <div class="text-center">
+                            <div class="flex items-center gap-2 mb-1">
+                                <i class="fas fa-phone-alt text-tcs-orange"></i>
+                                <span class="font-bold">Expert Support</span>
+                            </div>
+                            <a href="tel:416-860-8308" class="text-xl font-bold hover:underline">(416) 860-8308</a>
+                        </div>
+                        <div class="hidden sm:block w-px h-8 bg-white/30"></div>
+                        <div>
+                            <div class="flex items-center gap-2 mb-1">
+                                <i class="fas fa-envelope text-tcs-orange"></i>
+                                <span class="font-bold">Email Us</span>
+                            </div>
+                            <a href="mailto:sales@thecaulkingstore.com" class="text-sm hover:underline">sales@thecaulkingstore.com</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 py-8">
+        <div class="max-w-6xl mx-auto">
+            
+            <!-- Progress Bar -->
+            <div id="progress-section" class="mb-8 no-print fade-in">
+                <div class="bg-white rounded-2xl shadow-xl p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <div>
+                            <h2 class="text-xl font-bold text-gray-800">Find Your Perfect Sealant</h2>
+                            <p class="text-gray-600 text-sm">Answer 5 questions for personalized recommendations</p>
+                        </div>
+                        <div class="text-right">
+                            <span id="progress-text" class="text-lg font-bold text-tcs-blue">Question 1 of 5</span>
+                            <div class="text-sm text-gray-500">Powered by The Caulking Store Experts</div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-bar mb-2">
+                        <div id="progress-fill" class="progress-fill" style="width: 20%"></div>
+                    </div>
+                    
+                    <div class="flex justify-between text-sm text-gray-600">
+                        <span>Application Type</span>
+                        <span>Materials</span>
+                        <span>Movement</span>
+                        <span>Exposure</span>
+                        <span>Requirements</span>
+                        <span>Results</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Question Container -->
+            <div id="question-container" class="fade-in">
+                <!-- Questions will be loaded here -->
+            </div>
+            
+            <!-- Results Container (Hidden Initially) -->
+            <div id="results-container" class="hidden">
+                <!-- Results will be loaded here -->
+            </div>
+            
+            <!-- Footer CTA -->
+            <div class="mt-12 bg-white rounded-2xl shadow-xl overflow-hidden no-print">
+                <div class="grid md:grid-cols-2">
+                    <div class="tcs-gradient p-8 text-white">
+                        <h3 class="text-2xl font-bold mb-4">Why Choose The Caulking Store?</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-tcs-orange mt-1"></i>
+                                <span>Canada's Largest Sealant Inventory</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-tcs-orange mt-1"></i>
+                                <span>Same-Day Shipping Across Canada</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-tcs-orange mt-1"></i>
+                                <span>Expert Technical Support</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-tcs-orange mt-1"></i>
+                                <span>Guaranteed Quality Products</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="p-8 bg-gradient-to-br from-gray-50 to-white">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Need Immediate Assistance?</h3>
+                        <div class="space-y-4">
+                            <a href="tel:416-860-8308" 
+                               class="flex items-center justify-center gap-3 bg-green-600 hover:bg-green-700 text-white font-bold py-4 px-6 rounded-xl transition-all hover:scale-[1.02]">
+                                <i class="fas fa-phone-alt text-xl"></i>
+                                <div class="text-center">
+                                    <div class="text-lg">Call Our Experts</div>
+                                    <div class="text-2xl">(416) 860-8308</div>
+                                </div>
+                            </a>
+                            <a href="https://thecaulkingstore.com" 
+                               target="_blank"
+                               class="flex items-center justify-center gap-3 bg-tcs-blue hover:bg-tcs-dark text-white font-bold py-4 px-6 rounded-xl transition-all hover:scale-[1.02]">
+                                <i class="fas fa-shopping-cart text-xl"></i>
+                                <span>Shop Online at TheCaulkingStore.com</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick Links -->
+            <div class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4 no-print">
+                <a href="https://thecaulkingstore.com/shop/" 
+                   class="bg-white p-4 rounded-xl shadow-lg hover:shadow-xl transition-all text-center card-hover border border-gray-200">
+                    <i class="fas fa-store text-tcs-blue text-2xl mb-2"></i>
+                    <div class="font-semibold text-gray-800">Online Store</div>
+                </a>
+                <a href="https://thecaulkingstore.com/contact/" 
+                   class="bg-white p-4 rounded-xl shadow-lg hover:shadow-xl transition-all text-center card-hover border border-gray-200">
+                    <i class="fas fa-headset text-tcs-blue text-2xl mb-2"></i>
+                    <div class="font-semibold text-gray-800">Contact Us</div>
+                </a>
+                <a href="https://thecaulkingstore.com/about/" 
+                   class="bg-white p-4 rounded-xl shadow-lg hover:shadow-xl transition-all text-center card-hover border border-gray-200">
+                    <i class="fas fa-info-circle text-tcs-blue text-2xl mb-2"></i>
+                    <div class="font-semibold text-gray-800">About Us</div>
+                </a>
+                <a href="https://thecaulkingstore.com/shipping/" 
+                   class="bg-white p-4 rounded-xl shadow-lg hover:shadow-xl transition-all text-center card-hover border border-gray-200">
+                    <i class="fas fa-shipping-fast text-tcs-blue text-2xl mb-2"></i>
+                    <div class="font-semibold text-gray-800">Shipping Info</div>
+                </a>
+            </div>
+            
+            <!-- Footer -->
+            <div class="mt-12 pt-8 border-t border-gray-200 text-center text-gray-600 text-sm no-print">
+                <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                    <div>
+                        <p class="font-bold text-tcs-blue">The Caulking Store</p>
+                        <p>Your Trusted Source for Professional Sealants & Caulking</p>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <a href="https://facebook.com/thecaulkingstore" target="_blank" class="hover:text-tcs-blue">
+                            <i class="fab fa-facebook text-xl"></i>
+                        </a>
+                        <a href="https://linkedin.com/company/the-caulking-store" target="_blank" class="hover:text-tcs-blue">
+                            <i class="fab fa-linkedin text-xl"></i>
+                        </a>
+                        <a href="https://instagram.com/thecaulkingstore" target="_blank" class="hover:text-tcs-blue">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                    </div>
+                    <div class="text-gray-500">
+                        © 2024 The Caulking Store. All rights reserved.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Product Database from The Caulking Store
+        const products = [
+            {
+                id: 1,
+                name: "Tremco Dymonic FC",
+                brand: "Tremco",
+                type: "Polyurethane Sealant",
+                category: "Polyurethane",
+                applications: ["exterior", "interior", "concrete"],
+                materials: ["concrete", "metal", "masonry", "wood"],
+                movement: "high",
+                exposure: ["weather"],
+                features: ["Paintable", "UV Resistant", "Weatherproof", "±50% Movement"],
+                colors: ["Gray", "White", "Black", "Terracotta"],
+                description: "High-performance, paintable polyurethane sealant for demanding applications",
+                bestFor: "Expansion joints, concrete joints, general construction",
+                matchScore: 95,
+                tcsLink: "https://thecaulkingstore.com/product/tremco-dymonic-fc/",
+                image: "🔴"
+            },
+            {
+                id: 2,
+                name: "Tremco Spectrem 1",
+                brand: "Tremco",
+                type: "Structural Silicone",
+                category: "Silicone",
+                applications: ["exterior", "glazing"],
+                materials: ["glass", "metal"],
+                movement: "extreme",
+                exposure: ["weather"],
+                features: ["Structural Grade", "UV Resistant", "High Movement", "Premium"],
+                colors: ["Clear", "Black", "Gray"],
+                description: "Premium structural silicone for curtain wall and demanding glazing applications",
+                bestFor: "Structural glazing, curtain walls, high-rise buildings",
+                matchScore: 92,
+                tcsLink: "https://thecaulkingstore.com/product/tremco-spectrem-1/",
+                image: "🔴"
+            },
+            {
+                id: 3,
+                name: "Tremco Tremsil 200",
+                brand: "Tremco",
+                type: "Neutral Cure Silicone",
+                category: "Silicone",
+                applications: ["interior"],
+                materials: ["tile", "tub", "plastic"],
+                movement: "moderate",
+                exposure: ["water"],
+                features: ["Mildew Resistant", "Flexible", "Waterproof", "Neutral Cure"],
+                colors: ["White", "Clear", "Almond"],
+                description: "Mildew-resistant neutral cure silicone for kitchen and bath applications",
+                bestFor: "Bathrooms, kitchens, wet areas, fixtures",
+                matchScore: 88,
+                tcsLink: "https://thecaulkingstore.com/product/tremco-tremsil-200/",
+                image: "🔴"
+            },
+            {
+                id: 4,
+                name: "Pecora 890 NST",
+                brand: "Pecora",
+                type: "Neutral Silicone",
+                category: "Silicone",
+                applications: ["exterior", "interior", "glazing"],
+                materials: ["glass", "metal", "concrete"],
+                movement: "high",
+                exposure: ["weather"],
+                features: ["Non-Staining", "UV Resistant", "Weatherproof", "Non-Sag"],
+                colors: ["Clear", "Black", "Gray", "White"],
+                description: "Non-staining neutral cure silicone for general construction",
+                bestFor: "Windows, doors, general caulking",
+                matchScore: 85,
+                tcsLink: "https://thecaulkingstore.com/product/pecora-890-nst/",
+                image: "🔵"
+            },
+            {
+                id: 5,
+                name: "Soudal Fix All High Tack",
+                brand: "Soudal",
+                type: "Hybrid Polymer",
+                category: "Hybrid",
+                applications: ["interior", "exterior"],
+                materials: ["wood", "metal", "plastic", "mixed"],
+                movement: "moderate",
+                exposure: ["weather", "indoor"],
+                features: ["Fast Cure", "High Tack", "Paintable", "Multi-Substrate"],
+                colors: ["White", "Gray", "Brown", "Black"],
+                description: "Fast-curing hybrid polymer with immediate grab and excellent adhesion",
+                bestFor: "Quick repairs, multi-material applications, DIY projects",
+                matchScore: 82,
+                tcsLink: "https://thecaulkingstore.com/product/soudal-fix-all-high-tack/",
+                image: "🟡"
+            },
+            {
+                id: 6,
+                name: "Tremco Vulkem 45 SSL",
+                brand: "Tremco",
+                type: "Self-Leveling Polyurethane",
+                category: "Polyurethane",
+                applications: ["concrete", "exterior"],
+                materials: ["concrete"],
+                movement: "moderate",
+                exposure: ["traffic", "weather"],
+                features: ["Self-Leveling", "Traffic Grade", "Chemical Resistant", "Durable"],
+                colors: ["Gray", "Black"],
+                description: "Self-leveling polyurethane sealant for horizontal concrete joints",
+                bestFor: "Parking decks, plaza decks, horizontal joints",
+                matchScore: 90,
+                tcsLink: "https://thecaulkingstore.com/product/tremco-vulkem-45/",
+                image: "🔴"
+            },
+            {
+                id: 7,
+                name: "NUCO Nuflex SL-100",
+                brand: "NUCO",
+                type: "Firestop Sealant",
+                category: "Firestop",
+                applications: ["hvac", "interior"],
+                materials: ["concrete", "metal", "plastic"],
+                movement: "minimal",
+                exposure: ["indoor"],
+                features: ["Fire Rated", "Self-Leveling", "Smoke Seal", "UL Listed"],
+                colors: ["Red"],
+                description: "Self-leveling firestop sealant for through-penetrations",
+                bestFor: "Fire-rated assemblies, penetrations, life safety",
+                matchScore: 87,
+                tcsLink: "https://thecaulkingstore.com/product/nuco-nuflex-sl-100/",
+                image: "🟠"
+            }
+        ];
+
+        // Questions
+        const questions = [
+            {
+                id: 'application',
+                question: 'What is your primary application? (Select all that apply)',
+                icon: 'fas fa-building',
+                multiple: true,
+                options: [
+                    { 
+                        value: 'exterior', 
+                        label: 'Exterior', 
+                        sublabel: 'Weatherproofing, facades, building envelope',
+                        icon: 'fas fa-sun',
+                        color: 'bg-orange-100 text-orange-800'
+                    },
+                    { 
+                        value: 'interior', 
+                        label: 'Interior', 
+                        sublabel: 'Trim, baseboards, drywall, general caulking',
+                        icon: 'fas fa-home',
+                        color: 'bg-blue-100 text-blue-800'
+                    },
+                    { 
+                        value: 'roof', 
+                        label: 'Roofing', 
+                        sublabel: 'Membrane, flashing, roof details',
+                        icon: 'fas fa-roofing',
+                        color: 'bg-gray-100 text-gray-800'
+                    },
+                    { 
+                        value: 'concrete', 
+                        label: 'Concrete/Masonry', 
+                        sublabel: 'Joints, cracks, expansion joints',
+                        icon: 'fas fa-cube',
+                        color: 'bg-yellow-100 text-yellow-800'
+                    },
+                    { 
+                        value: 'glazing', 
+                        label: 'Glazing', 
+                        sublabel: 'Windows, curtain walls, glass',
+                        icon: 'fas fa-window-maximize',
+                        color: 'bg-cyan-100 text-cyan-800'
+                    },
+                    { 
+                        value: 'hvac', 
+                        label: 'HVAC/Fire Rated', 
+                        sublabel: 'Penetrations, firestopping, ducts',
+                        icon: 'fas fa-fire',
+                        color: 'bg-red-100 text-red-800'
+                    }
+                ]
+            },
+            {
+                id: 'substrate',
+                question: 'What materials are you sealing? (Select all that apply)',
+                icon: 'fas fa-box',
+                multiple: true,
+                options: [
+                    { 
+                        value: 'metal', 
+                        label: 'Metal', 
+                        sublabel: 'Aluminum, steel, flashing',
+                        icon: 'fas fa-cog',
+                        color: 'bg-gray-200 text-gray-800'
+                    },
+                    { 
+                        value: 'glass', 
+                        label: 'Glass', 
+                        sublabel: 'Windows, glass panels',
+                        icon: 'fas fa-glass-whiskey',
+                        color: 'bg-blue-50 text-blue-800'
+                    },
+                    { 
+                        value: 'concrete', 
+                        label: 'Concrete/Masonry', 
+                        sublabel: 'Concrete, brick, block, stone',
+                        icon: 'fas fa-gopuram',
+                        color: 'bg-yellow-100 text-yellow-800'
+                    },
+                    { 
+                        value: 'wood', 
+                        label: 'Wood', 
+                        sublabel: 'Trim, framing, siding',
+                        icon: 'fas fa-tree',
+                        color: 'bg-amber-100 text-amber-800'
+                    },
+                    { 
+                        value: 'plastic', 
+                        label: 'Plastic/Vinyl', 
+                        sublabel: 'PVC, vinyl, composites',
+                        icon: 'fas fa-cube',
+                        color: 'bg-purple-100 text-purple-800'
+                    },
+                    { 
+                        value: 'tile', 
+                        label: 'Tile/Ceramic', 
+                        sublabel: 'Tile, porcelain, ceramic',
+                        icon: 'fas fa-border-style',
+                        color: 'bg-red-50 text-red-800'
+                    },
+                    { 
+                        value: 'tub', 
+                        label: 'Tubs/Showers', 
+                        sublabel: 'Fixtures, showers, sinks',
+                        icon: 'fas fa-bath',
+                        color: 'bg-cyan-100 text-cyan-800'
+                    },
+                    { 
+                        value: 'mixed', 
+                        label: 'Multiple Materials', 
+                        sublabel: 'Different substrates in same joint',
+                        icon: 'fas fa-random',
+                        color: 'bg-indigo-100 text-indigo-800'
+                    }
+                ]
+            },
+            {
+                id: 'movement',
+                question: 'How much joint movement do you expect?',
+                icon: 'fas fa-arrows-alt-h',
+                multiple: false,
+                options: [
+                    { 
+                        value: 'minimal', 
+                        label: 'Minimal (< 5%)', 
+                        sublabel: 'Static joints, minimal movement expected',
+                        icon: 'fas fa-compress-alt',
+                        color: 'bg-green-100 text-green-800'
+                    },
+                    { 
+                        value: 'moderate', 
+                        label: 'Moderate (5-25%)', 
+                        sublabel: 'Typical construction joints, seasonal movement',
+                        icon: 'fas fa-expand-alt',
+                        color: 'bg-yellow-100 text-yellow-800'
+                    },
+                    { 
+                        value: 'high', 
+                        label: 'High (25-50%)', 
+                        sublabel: 'Expansion joints, significant movement',
+                        icon: 'fas fa-arrows-alt-h',
+                        color: 'bg-orange-100 text-orange-800'
+                    },
+                    { 
+                        value: 'extreme', 
+                        label: 'Extreme (> 50%)', 
+                        sublabel: 'Seismic joints, extreme temperature changes',
+                        icon: 'fas fa-wind',
+                        color: 'bg-red-100 text-red-800'
+                    }
+                ]
+            },
+            {
+                id: 'exposure',
+                question: 'What will the sealant be exposed to? (Select all that apply)',
+                icon: 'fas fa-tint',
+                multiple: true,
+                options: [
+                    { 
+                        value: 'weather', 
+                        label: 'Weather/UV', 
+                        sublabel: 'Direct sun, rain, freeze-thaw cycles',
+                        icon: 'fas fa-sun',
+                        color: 'bg-orange-100 text-orange-800'
+                    },
+                    { 
+                        value: 'water', 
+                        label: 'Water Immersion', 
+                        sublabel: 'Constant moisture, submersion',
+                        icon: 'fas fa-water',
+                        color: 'bg-blue-100 text-blue-800'
+                    },
+                    { 
+                        value: 'traffic', 
+                        label: 'Foot/Vehicle Traffic', 
+                        sublabel: 'Pedestrian or vehicle traffic',
+                        icon: 'fas fa-car',
+                        color: 'bg-gray-100 text-gray-800'
+                    },
+                    { 
+                        value: 'chemicals', 
+                        label: 'Chemicals', 
+                        sublabel: 'Oils, solvents, chemicals',
+                        icon: 'fas fa-flask',
+                        color: 'bg-purple-100 text-purple-800'
+                    },
+                    { 
+                        value: 'indoor', 
+                        label: 'Indoor/Protected', 
+                        sublabel: 'Protected from elements',
+                        icon: 'fas fa-home',
+                        color: 'bg-green-100 text-green-800'
+                    }
+                ]
+            },
+            {
+                id: 'performance',
+                question: 'Any special requirements? (Select all that apply)',
+                icon: 'fas fa-star',
+                multiple: true,
+                options: [
+                    { 
+                        value: 'paintable', 
+                        label: 'Paintable', 
+                        sublabel: 'Must accept paint finish',
+                        icon: 'fas fa-paint-roller',
+                        color: 'bg-blue-100 text-blue-800'
+                    },
+                    { 
+                        value: 'fire', 
+                        label: 'Fire Rated', 
+                        sublabel: 'Firestop/smoke seal rating required',
+                        icon: 'fas fa-fire',
+                        color: 'bg-red-100 text-red-800'
+                    },
+                    { 
+                        value: 'fast', 
+                        label: 'Fast Cure', 
+                        sublabel: 'Quick cure time needed',
+                        icon: 'fas fa-bolt',
+                        color: 'bg-yellow-100 text-yellow-800'
+                    },
+                    { 
+                        value: 'low_voc', 
+                        label: 'Low VOC', 
+                        sublabel: 'Low odor, environmentally friendly',
+                        icon: 'fas fa-leaf',
+                        color: 'bg-green-100 text-green-800'
+                    },
+                    { 
+                        value: 'mildew', 
+                        label: 'Mildew Resistant', 
+                        sublabel: 'For wet/damp environments',
+                        icon: 'fas fa-shield-alt',
+                        color: 'bg-cyan-100 text-cyan-800'
+                    },
+                    { 
+                        value: 'none', 
+                        label: 'No Special Requirements', 
+                        sublabel: 'Standard performance needed',
+                        icon: 'fas fa-check',
+                        color: 'bg-gray-100 text-gray-800'
+                    }
+                ]
+            }
+        ];
+
+        // User selections
+        let userSelections = {
+            application: [],
+            substrate: [],
+            movement: '',
+            exposure: [],
+            performance: []
+        };
+
+        let currentStep = 0;
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            loadQuestion(currentStep);
+        });
+
+        function loadQuestion(step) {
+            const container = document.getElementById('question-container');
+            const progressFill = document.getElementById('progress-fill');
+            const progressText = document.getElementById('progress-text');
+            
+            // Update progress
+            const progressPercentage = ((step + 1) / questions.length) * 100;
+            progressFill.style.width = `${progressPercentage}%`;
+            progressText.textContent = `Question ${step + 1} of ${questions.length}`;
+            
+            const question = questions[step];
+            const currentAnswers = userSelections[question.id];
+            
+            let html = `
+                <div class="bg-white rounded-2xl shadow-2xl overflow-hidden card-hover">
+                    <div class="tcs-gradient p-6 text-white">
+                        <div class="flex items-center gap-4">
+                            <div class="bg-white p-3 rounded-xl">
+                                <i class="${question.icon} text-tcs-blue text-2xl"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-2xl font-bold">${question.question}</h2>
+                                <p class="text-blue-100 text-sm mt-1">Select ${question.multiple ? 'all that apply' : 'one option'}</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="p-8">
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-${question.options.length > 6 ? '3' : '2'} gap-4">
+            `;
+            
+            question.options.forEach(option => {
+                const isSelected = question.multiple 
+                    ? currentAnswers && currentAnswers.includes(option.value)
+                    : currentAnswers === option.value;
+                
+                html += `
+                    <button onclick="handleSelection('${question.id}', '${option.value}', ${question.multiple})" 
+                            class="p-6 text-left rounded-xl border-2 transition-all duration-300 card-hover h-full ${isSelected ? 'option-selected' : 'border-gray-200 hover:border-tcs-blue'}">
+                        <div class="flex flex-col h-full">
+                            <div class="flex items-start gap-4 mb-3">
+                                <div class="${option.color} p-3 rounded-lg flex-shrink-0">
+                                    <i class="${option.icon} text-xl"></i>
+                                </div>
+                                <div class="flex-grow">
+                                    <h3 class="font-bold text-lg text-gray-800 mb-1">${option.label}</h3>
+                                    <p class="text-gray-600 text-sm">${option.sublabel}</p>
+                                </div>
+                            </div>
+                            ${isSelected ? `
+                                <div class="mt-auto pt-3 border-t border-gray-100">
+                                    <div class="flex items-center text-tcs-blue font-semibold">
+                                        <i class="fas fa-check-circle mr-2"></i>
+                                        <span>Selected</span>
+                                    </div>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </button>
+                `;
+            });
+            
+            html += `
+                        </div>
+                        
+                        <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mt-8 pt-6 border-t border-gray-100">
+                            <div class="flex items-center gap-2">
+                                <span class="text-gray-600">Questions? Call</span>
+                                <a href="tel:416-860-8308" class="font-bold text-tcs-blue hover:underline">(416) 860-8308</a>
+                            </div>
+                            
+                            <div class="flex gap-3">
+                                ${step > 0 ? `
+                                    <button onclick="previousStep()" 
+                                            class="px-6 py-3 bg-gray-100 text-gray-800 rounded-xl font-semibold hover:bg-gray-200 transition-all flex items-center gap-2">
+                                        <i class="fas fa-arrow-left"></i>
+                                        Back
+                                    </button>
+                                ` : ''}
+                                
+                                ${step < questions.length - 1 ? `
+                                    <button onclick="nextStep()" 
+                                            id="next-btn"
+                                            class="px-8 py-3 tcs-gradient text-white rounded-xl font-semibold hover:opacity-90 transition-all flex items-center gap-2 ${!hasSelection(question) ? 'opacity-50 cursor-not-allowed' : ''}"
+                                            ${!hasSelection(question) ? 'disabled' : ''}>
+                                        Next Question
+                                        <i class="fas fa-arrow-right"></i>
+                                    </button>
+                                ` : `
+                                    <button onclick="showResults()" 
+                                            id="results-btn"
+                                            class="px-8 py-3 tcs-gradient-orange text-white rounded-xl font-semibold hover:opacity-90 transition-all flex items-center gap-2 ${!hasSelection(question) ? 'opacity-50 cursor-not-allowed' : ''}"
+                                            ${!hasSelection(question) ? 'disabled' : ''}>
+                                        <i class="fas fa-search"></i>
+                                        Find My Products
+                                    </button>
+                                `}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            container.innerHTML = html;
+            container.classList.add('fade-in');
+        }
+
+        function handleSelection(questionId, value, isMultiple) {
+            if (isMultiple) {
+                if (!userSelections[questionId]) {
+                    userSelections[questionId] = [];
+                }
+                
+                const index = userSelections[questionId].indexOf(value);
+                if (index > -1) {
+                    userSelections[questionId].splice(index, 1);
+                } else {
+                    userSelections[questionId].push(value);
+                }
+            } else {
+                userSelections[questionId] = value;
+            }
+            
+            loadQuestion(currentStep);
+        }
+
+        function hasSelection(question) {
+            const answer = userSelections[question.id];
+            if (question.multiple) {
+                return answer && answer.length > 0;
+            }
+            return answer !== undefined && answer !== '';
+        }
+
+        function nextStep() {
+            if (currentStep < questions.length - 1) {
+                currentStep++;
+                loadQuestion(currentStep);
+            }
+        }
+
+        function previousStep() {
+            if (currentStep > 0) {
+                currentStep--;
+                loadQuestion(currentStep);
+            }
+        }
+
+        function showResults() {
+            const questionContainer = document.getElementById('question-container');
+            const resultsContainer = document.getElementById('results-container');
+            const progressSection = document.getElementById('progress-section');
+            
+            questionContainer.classList.add('hidden');
+            progressSection.classList.add('hidden');
+            resultsContainer.classList.remove('hidden');
+            
+            const matches = findMatches();
+            
+            let html = `
+                <div class="space-y-6">
+                    <div class="bg-white rounded-2xl shadow-2xl overflow-hidden">
+                        <div class="tcs-gradient p-6 text-white">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-4">
+                                    <div class="bg-white p-3 rounded-xl">
+                                        <i class="fas fa-check-circle text-tcs-blue text-2xl"></i>
+                                    </div>
+                                    <div>
+                                        <h2 class="text-2xl font-bold">Your Personalized Recommendations</h2>
+                                        <p class="text-blue-100">Based on your project requirements</p>
+                                    </div>
+                                </div>
+                                <button onclick="window.print()" 
+                                        class="bg-white text-tcs-blue px-6 py-3 rounded-xl font-semibold hover:bg-gray-100 transition-all flex items-center gap-2 no-print">
+                                    <i class="fas fa-print"></i>
+                                    Print Results
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="p-8">
+                            <div class="grid md:grid-cols-2 gap-6 mb-8">
+                                <div class="bg-gray-50 rounded-xl p-6">
+                                    <h3 class="font-bold text-lg text-gray-800 mb-4">Your Project Details</h3>
+                                    <div class="space-y-3">
+                                        ${renderSelectionSummary()}
+                                    </div>
+                                </div>
+                                <div class="bg-blue-50 rounded-xl p-6">
+                                    <h3 class="font-bold text-lg text-gray-800 mb-4">Next Steps</h3>
+                                    <div class="space-y-3">
+                                        <div class="flex items-start gap-3">
+                                            <i class="fas fa-phone-alt text-tcs-blue mt-1"></i>
+                                            <div>
+                                                <p class="font-semibold">Call for Expert Advice</p>
+                                                <a href="tel:416-860-8308" class="text-tcs-blue hover:underline">(416) 860-8308</a>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-start gap-3">
+                                            <i class="fas fa-shopping-cart text-tcs-blue mt-1"></i>
+                                            <div>
+                                                <p class="font-semibold">Shop Online</p>
+                                                <a href="https://thecaulkingstore.com" target="_blank" class="text-tcs-blue hover:underline">Visit TheCaulkingStore.com</a>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-start gap-3">
+                                            <i class="fas fa-redo text-tcs-blue mt-1"></i>
+                                            <div>
+                                                <p class="font-semibold">Start New Search</p>
+                                                <button onclick="restartApp()" class="text-tcs-blue hover:underline font-medium">Click here to start over</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <h3 class="text-xl font-bold text-gray-800 mb-6">Recommended Products</h3>
+            `;
+            
+            if (matches.length === 0) {
+                html += `
+                    <div class="bg-yellow-50 border-l-4 border-yellow-400 p-6 rounded-r-lg">
+                        <div class="flex items-start gap-4">
+                            <i class="fas fa-exclamation-triangle text-yellow-500 text-2xl mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-yellow-800 text-lg mb-2">No perfect matches found</h4>
+                                <p class="text-yellow-700">We recommend contacting our experts for personalized recommendations based on your specific project.</p>
+                                <div class="mt-4">
+                                    <a href="tel:416-860-8308" 
+                                       class="inline-flex items-center gap-2 bg-yellow-500 hover:bg-yellow-600 text-white px-6 py-3 rounded-xl font-semibold transition-all">
+                                        <i class="fas fa-phone-alt"></i>
+                                        Call Our Experts
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                html += `
+                    <div class="space-y-6">
+                `;
+                
+                matches.forEach((match, index) => {
+                    const product = match.product;
+                    const matchPercent = match.matchScore;
+                    
+                    html += `
+                        <div class="border border-gray-200 rounded-2xl overflow-hidden slide-in" style="animation-delay: ${index * 0.1}s">
+                            <div class="tcs-gradient p-4 text-white">
+                                <div class="flex justify-between items-center">
+                                    <div class="flex items-center gap-4">
+                                        <div class="text-3xl">${product.image}</div>
+                                        <div>
+                                            <h3 class="text-xl font-bold">${product.name}</h3>
+                                            <p class="text-blue-100">${product.brand} - ${product.type}</p>
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <div class="text-3xl font-bold">${matchPercent}%</div>
+                                        <div class="text-sm text-blue-100">Match Score</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="p-6 bg-white">
+                                <div class="grid lg:grid-cols-3 gap-6">
+                                    <div class="lg:col-span-2">
+                                        <p class="text-gray-700 mb-6 text-lg">${product.description}</p>
+                                        
+                                        <div class="mb-6">
+                                            <h4 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+                                                <i class="fas fa-bullseye text-tcs-blue"></i>
+                                                Best For:
+                                            </h4>
+                                            <p class="text-gray-700">${product.bestFor}</p>
+                                        </div>
+                                        
+                                        <div class="mb-6">
+                                            <h4 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+                                                <i class="fas fa-star text-tcs-orange"></i>
+                                                Key Features:
+                                            </h4>
+                                            <div class="flex flex-wrap gap-2">
+                                                ${product.features.map(feature => `
+                                                    <span class="bg-gray-100 text-gray-800 px-3 py-1.5 rounded-lg text-sm font-medium">${feature}</span>
+                                                `).join('')}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="space-y-6">
+                                        <div class="bg-gray-50 rounded-xl p-5">
+                                            <h4 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+                                                <i class="fas fa-palette text-purple-600"></i>
+                                                Available Colors:
+                                            </h4>
+                                            <div class="flex flex-wrap gap-2">
+                                                ${product.colors.map(color => `
+                                                    <span class="bg-white border border-gray-300 text-gray-800 px-3 py-1.5 rounded-lg text-sm">${color}</span>
+                                                `).join('')}
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="bg-blue-50 rounded-xl p-5">
+                                            <h4 class="font-bold text-gray-800 mb-4">Ready to Order?</h4>
+                                            <div class="space-y-3">
+                                                <a href="${product.tcsLink}" 
+                                                   target="_blank"
+                                                   class="block w-full bg-tcs-blue hover:bg-tcs-dark text-white text-center py-3 rounded-xl font-semibold transition-all">
+                                                    <i class="fas fa-shopping-cart mr-2"></i>
+                                                    View Product Details
+                                                </a>
+                                                <a href="tel:416-860-8308" 
+                                                   class="block w-full bg-white border-2 border-tcs-blue text-tcs-blue text-center py-3 rounded-xl font-semibold hover:bg-blue-50 transition-all">
+                                                    <i class="fas fa-phone-alt mr-2"></i>
+                                                    Call to Order
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                html += `</div>`;
+            }
+            
+            html += `
+                        <div class="mt-8 bg-gradient-to-r from-gray-900 to-gray-800 rounded-2xl p-8 text-white">
+                            <div class="text-center mb-6">
+                                <h3 class="text-2xl font-bold mb-3">Need Additional Help?</h3>
+                                <p class="text-gray-300">Our technical team is ready to assist with your project specifications.</p>
+                            </div>
+                            <div class="grid md:grid-cols-3 gap-6">
+                                <div class="text-center">
+                                    <i class="fas fa-headset text-4xl text-tcs-orange mb-4"></i>
+                                    <h4 class="font-bold text-lg mb-2">Technical Support</h4>
+                                    <p class="text-gray-300 text-sm mb-3">Get expert advice on product selection and application</p>
+                                    <a href="tel:416-860-8308" class="inline-flex items-center gap-2 bg-white text-gray-800 px-4 py-2 rounded-lg font-semibold hover:bg-gray-100">
+                                        <i class="fas fa-phone"></i>
+                                        Call Now
+                                    </a>
+                                </div>
+                                <div class="text-center">
+                                    <i class="fas fa-shipping-fast text-4xl text-tcs-orange mb-4"></i>
+                                    <h4 class="font-bold text-lg mb-2">Fast Delivery</h4>
+                                    <p class="text-gray-300 text-sm mb-3">Same-day shipping available across Canada</p>
+                                    <a href="https://thecaulkingstore.com/shipping/" target="_blank" class="inline-flex items-center gap-2 bg-white text-gray-800 px-4 py-2 rounded-lg font-semibold hover:bg-gray-100">
+                                        <i class="fas fa-truck"></i>
+                                        Shipping Info
+                                    </a>
+                                </div>
+                                <div class="text-center">
+                                    <i class="fas fa-file-alt text-4xl text-tcs-orange mb-4"></i>
+                                    <h4 class="font-bold text-lg mb-2">Data Sheets</h4>
+                                    <p class="text-gray-300 text-sm mb-3">Download technical data sheets and specifications</p>
+                                    <a href="https://thecaulkingstore.com/resources/" target="_blank" class="inline-flex items-center gap-2 bg-white text-gray-800 px-4 py-2 rounded-lg font-semibold hover:bg-gray-100">
+                                        <i class="fas fa-download"></i>
+                                        Resources
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8 flex justify-center gap-4 no-print">
+                            <button onclick="restartApp()" 
+                                    class="px-8 py-3 bg-gray-100 text-gray-800 rounded-xl font-semibold hover:bg-gray-200 transition-all flex items-center gap-2">
+                                <i class="fas fa-redo"></i>
+                                Start New Search
+                            </button>
+                            <button onclick="window.print()" 
+                                    class="px-8 py-3 tcs-gradient text-white rounded-xl font-semibold hover:opacity-90 transition-all flex items-center gap-2">
+                                <i class="fas fa-print"></i>
+                                Print Results
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            resultsContainer.innerHTML = html;
+        }
+
+        function findMatches() {
+            const matches = [];
+            
+            products.forEach(product => {
+                let matchScore = 0;
+                let criteriaMatched = 0;
+                let totalCriteria = 5; // application, substrate, movement, exposure, performance
+                
+                // Check application match
+                if (userSelections.application && userSelections.application.length > 0) {
+                    const hasApplicationMatch = userSelections.application.some(app => 
+                        product.applications.includes(app)
+                    );
+                    if (hasApplicationMatch) {
+                        matchScore += 20;
+                        criteriaMatched++;
+                    }
+                }
+                
+                // Check substrate match
+                if (userSelections.substrate && userSelections.substrate.length > 0) {
+                    const hasSubstrateMatch = userSelections.substrate.some(sub => 
+                        product.materials.includes(sub)
+                    );
+                    if (hasSubstrateMatch) {
+                        matchScore += 20;
+                        criteriaMatched++;
+                    }
+                }
+                
+                // Check movement match
+                if (userSelections.movement) {
+                    if (product.movement === userSelections.movement) {
+                        matchScore += 20;
+                        criteriaMatched++;
+                    } else if (
+                        (userSelections.movement === 'moderate' && product.movement === 'high') ||
+                        (userSelections.movement === 'high' && product.movement === 'extreme')
+                    ) {
+                        matchScore += 15; // Close match
+                        criteriaMatched++;
+                    }
+                }
+                
+                // Check exposure match
+                if (userSelections.exposure && userSelections.exposure.length > 0) {
+                    const exposureMatches = userSelections.exposure.filter(exp => 
+                        product.exposure.includes(exp)
+                    );
+                    if (exposureMatches.length > 0) {
+                        matchScore += (exposureMatches.length / userSelections.exposure.length) * 20;
+                        criteriaMatched++;
+                    }
+                }
+                
+                // Check performance match
+                if (userSelections.performance && userSelections.performance.length > 0) {
+                    const performanceMatches = userSelections.performance.filter(perf => {
+                        if (perf === 'none') return true;
+                        return product.features.some(feature => 
+                            feature.toLowerCase().includes(perf.toLowerCase().replace('_', ' '))
+                        );
+                    });
+                    if (performanceMatches.length > 0) {
+                        matchScore += (performanceMatches.length / userSelections.performance.length) * 20;
+                        criteriaMatched++;
+                    }
+                }
+                
+                // Boost score for exact matches
+                if (criteriaMatched === totalCriteria) {
+                    matchScore = Math.min(100, matchScore + 10);
+                }
+                
+                if (matchScore > 0) {
+                    matches.push({
+                        product,
+                        matchScore: Math.round(matchScore)
+                    });
+                }
+            });
+            
+            // Sort by match score
+            matches.sort((a, b) => b.matchScore - a.matchScore);
+            
+            return matches.slice(0, 5); // Return top 5 matches
+        }
+
+        function renderSelectionSummary() {
+            let html = '';
+            
+            questions.forEach(q => {
+                const answer = userSelections[q.id];
+                if (answer && (Array.isArray(answer) ? answer.length > 0 : answer !== '')) {
+                    html += `
+                        <div class="flex items-start gap-3">
+                            <div class="bg-tcs-blue text-white p-2 rounded-lg">
+                                <i class="${q.icon}"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-gray-700">${q.question.replace(' (Select all that apply)', '').replace('?', '')}</p>
+                                <p class="text-gray-600 text-sm mt-1">
+                                    ${Array.isArray(answer) 
+                                        ? answer.map(val => {
+                                            const option = q.options.find(opt => opt.value === val);
+                                            return option ? option.label : val;
+                                        }).join(', ')
+                                        : (() => {
+                                            const option = q.options.find(opt => opt.value === answer);
+                                            return option ? option.label : answer;
+                                        })()}
+                                </p>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+            
+            return html;
+        }
+
+        function restartApp() {
+            userSelections = {
+                application: [],
+                substrate: [],
+                movement: '',
+                exposure: [],
+                performance: []
+            };
+            currentStep = 0;
+            
+            const resultsContainer = document.getElementById('results-container');
+            const questionContainer = document.getElementById('question-container');
+            const progressSection = document.getElementById('progress-section');
+            
+            resultsContainer.classList.add('hidden');
+            questionContainer.classList.remove('hidden');
+            progressSection.classList.remove('hidden');
+            
+            loadQuestion(currentStep);
+        }
+
+        // Make functions globally available
+        window.handleSelection = handleSelection;
+        window.nextStep = nextStep;
+        window.previousStep = previousStep;
+        window.showResults = showResults;
+        window.restartApp = restartApp;
+    </script>
+</body>
+</html>
